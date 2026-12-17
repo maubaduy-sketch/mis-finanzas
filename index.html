@@ -140,7 +140,7 @@ ol.pasos code,.cp code{background:var(--bg);border-radius:8px;padding:2px 6px;fo
 .tc strong{display:block;font-size:26px;font-weight:400;letter-spacing:-.02em}
 .tc .hl{background:var(--blue);color:#fff}.tc .hl span{color:rgba(255,255,255,.8)}
 .bar-top{padding-top:env(safe-area-inset-top)}
-main{padding-bottom:env(safe-area-inset-bottom)}
+main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px}
 .login[hidden]{display:none}
 .login form{width:min(420px,100%)}
@@ -184,7 +184,7 @@ body.lock{overflow:hidden}
   .pills a{min-height:46px;font-size:14px;padding:0 6px}
   .fab{bottom:calc(84px + env(safe-area-inset-bottom));right:16px;width:58px;padding:0;justify-content:center}
   .fab span{display:none}
-  main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+  main.wrap{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
   .head{padding-top:6px;align-items:center}
   h1{font-size:28px}
