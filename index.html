@@ -202,6 +202,14 @@ body.lock{overflow:hidden}
   li{padding:12px 6px 12px 12px;gap:10px}
 }
 @media(max-width:760px) and (display-mode:standalone){.bar-top{padding-top:env(safe-area-inset-top)}}
+.hoy{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hoy strong{font-size:clamp(36px,9vw,48px);font-weight:400;letter-spacing:-.03em;color:var(--blue);line-height:1}
+.sob{display:grid;gap:8px}
+.sob div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15px}
+.sob i{width:24px;height:24px;border-radius:999px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.sob i.ok{background:var(--blue);border-color:var(--blue)}
+.sob small{display:block;color:var(--mute);font-size:13px}
+.sob em{font-style:normal}
 @media(prefers-reduced-motion:reduce){.sbody,.scrim{transition:none}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
@@ -238,6 +246,7 @@ body.lock{overflow:hidden}
   </div>
   <div class="grid">
     <div class="col">
+      <div class="panel" id="sobres"></div>
       <div class="panel">
         <h3>Atajos de un toque</h3>
         <div class="chips" id="chips"></div>
@@ -282,6 +291,12 @@ body.lock{overflow:hidden}
         <label>Tope de uso<input id="corteTope" type="number" inputmode="numeric" min="0" step="100"></label>
         <button class="go" type="submit" style="padding:0 18px">Guardar</button>
       </form>
+    </div>
+    <div class="panel">
+      <h2>Recordatorios en tu iPhone</h2>
+      <p class="hint">Agrega a tu Calendario avisos con notificación: 2 días antes de cada corte de tu tarjeta Nu, el día después del corte para pagarla completa, una semana después para revisar que ya pagaste, cada viernes para apartar $150 y cada quincena para apartar ahorro y la cajita de la tarjeta.</p>
+      <div class="cp"><a class="go" href="recordatorios.ics" style="display:inline-flex;align-items:center;padding:0 22px;text-decoration:none">Agregar a mi Calendario</a></div>
+      <p class="hint">Se abre una lista de eventos: toca <b>Agregar todo</b>. Si no se abre desde la app, abre esta misma página en Safari y tócalo ahí. Las fechas de corte son de 2027; te las renuevo cuando se acerque el final del año.</p>
     </div>
     <div class="panel">
       <h2>Atajo de Apple Pay</h2>
@@ -357,7 +372,7 @@ body.lock{overflow:hidden}
 const CATS={
   gasto:['Comida','Transporte','Celular','Salidas','Compras','Salud','Claude','Google','Spotify','Otro gasto'],
   ingreso:['Trabajo','Papás','Otro ingreso'],
-  ahorro:['Fondo de emergencia','Meta del año','Otro ahorro']
+  ahorro:['Fondo de emergencia','Meta del año','Otro ahorro','Apartado tarjeta']
 };
 const SUBS=['Claude','Google','Spotify'];
 const PRES={ahorro:1200,subs:522,libre:2276};
@@ -369,6 +384,7 @@ const CHIPS=[
   {t:'ahorro',m:300,c:'Fondo de emergencia',n:'Apartado de quincena',l:'Apartar'},
   {t:'gasto',m:349,c:'Claude',n:'Suscripción',k:1},
   {t:'gasto',m:99,c:'Google',n:'Suscripción',k:1},
+  {t:'ahorro',m:261,c:'Apartado tarjeta',n:'Cajita de la tarjeta',l:'Apartar tarjeta'},
   {t:'gasto',m:74,c:'Spotify',n:'Suscripción',k:1}
 ];
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -379,7 +395,9 @@ const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const viernes=(y,m)=>{let n=0;const last=new Date(y,m+1,0).getDate();for(let d=1;d<=last;d++)if(new Date(y,m,d).getDay()===5)n++;return n};
 
-const AJ0={cortePar:23,corteImpar:22,tope:3000};
+const AJ0={cortePar:23,corteImpar:22,tope:3000,limite:10000};
+const SOB={q:1000,qAh:300,qTj:261,v:500,vAh:150};
+const esAh=o=>o.tipo==='ahorro'&&o.cat!=='Apartado tarjeta';
 let aj={...AJ0};
 let recs=[], movsOk=false, recsOk=false, autoRun=false;
 let movs=[], tipo='gasto', editId=null, lastUndo=null, toastT=null;
@@ -516,7 +534,7 @@ function render(){
   $('mesTxt').textContent=MESES[cur.m]+' '+cur.y;
   const mes=movs.filter(o=>(o.fecha||'').startsWith(key));
   const sum=(arr,f)=>arr.filter(f).reduce((s,o)=>s+(+o.monto||0),0);
-  const inn=sum(mes,o=>o.tipo==='ingreso'),out=sum(mes,o=>o.tipo==='gasto'),sv=sum(mes,o=>o.tipo==='ahorro');
+  const inn=sum(mes,o=>o.tipo==='ingreso'),out=sum(mes,o=>o.tipo==='gasto'),sv=sum(mes,esAh);
   $('kIn').textContent=fmt(inn);$('kOut').textContent=fmt(out);$('kSv').textContent=fmt(sv);$('kLeft').textContent=fmt(inn-out-sv);
 
   const vf=viernes(cur.y,cur.m),esperado=2000+500*vf,metaAh=PRES.ahorro+(vf===5?500:0);
@@ -528,13 +546,14 @@ function render(){
     bar('Suscripciones',subs,PRES.subs,`${fmt(subs)} de ${fmt(PRES.subs)}`,subs>PRES.subs?'over':'soft')+
     bar('Libre para gastar',libre,PRES.libre,restLibre>=0?`te quedan ${fmt(restLibre)} de ${fmt(PRES.libre)}`:`te pasaste por ${fmt(-restLibre)}`,libre>PRES.libre?'over':'soft');
 
-  const totSv=sum(movs,o=>o.tipo==='ahorro');
+  const totSv=sum(movs,esAh);
   const fondo=Math.min(totSv,META_FONDO),resto=Math.max(0,META_FONDO-totSv);
   $('metas').innerHTML=
     `<div class="panel"><span class="hint">Ahorro acumulado</span><div class="big">${fmt(totSv)}</div><p class="hint">Todo lo que has anotado como ahorro, de todos los meses.</p></div>`+
     `<div class="panel"><h2>Mis metas</h2>`+
-    bar('1. Fondo de emergencia',fondo,META_FONDO,resto?`faltan ${fmt(resto)}`:'¡completo!')+
-    bar('2. Meta del año',totSv,META_ANIO,`${fmt(totSv)} de ${fmt(META_ANIO)}`,'soft')+
+    bar('1. Fondo de emergencia',fondo,META_FONDO,resto?`faltan ${fmt(resto)} · ${eta(resto)}`:'¡completo!')+
+    bar('2. Meta del año',totSv,META_ANIO,totSv<META_ANIO?`${fmt(totSv)} de ${fmt(META_ANIO)} · ${eta(META_ANIO-totSv)}`:'¡completa!','soft')+
+    `<p class="hint">${esc(ritmoTxt())}</p>`+
     `<p class="hint">3. Después: invertir a largo plazo, solo con dinero que no vayas a usar en 5 años o más.</p></div>`;
   const porCat={};mes.filter(o=>o.tipo==='gasto').forEach(o=>porCat[o.cat]=(porCat[o.cat]||0)+(+o.monto||0));
   const cs=Object.entries(porCat).sort((a,b)=>b[1]-a[1]),mx=cs[0]?.[1]||1;
@@ -546,6 +565,7 @@ function render(){
     const [y,m,d]=o.fecha.split('-');const cls=o.tipo==='ingreso'?'in':o.tipo==='gasto'?'out':'sv';const sg=o.tipo==='ingreso'?'+':o.tipo==='gasto'?'−':'→';
     return`<li><div class="d"><b>${+d}</b>${MESES[+m-1].slice(0,3)}</div><div class="t"><b>${esc(o.cat)}${o.tarjeta?'<span class="tag">tarjeta</span>':''}</b><span>${esc(o.nota||({ingreso:'Ingreso',gasto:'Gasto',ahorro:'Apartado'}[o.tipo]))}</span></div><div class="m ${cls}">${sg}${fmt(+o.monto||0)}</div><div class="acts"><button data-a="edit" data-id="${esc(o.id)}" aria-label="Editar">✎</button><button data-a="del" data-id="${esc(o.id)}" aria-label="Borrar">✕</button></div></li>`}).join('')
     :`<li class="empty">${mes.length?'Nada coincide con la búsqueda.':'Sin movimientos en '+MESES[cur.m]+'. Toca + para anotar.'}</li>`;
+  try{pintaSobres()}catch(e){}
   avisos();
 }
 
@@ -565,13 +585,17 @@ function avisos(){
   const out=[];
   if(dow===5&&!svHoy)out.push('Hoy es viernes: aparta $150 para tu ahorro.');
   if((dia===15||dia===ult)&&!svHoy)out.push('Día de quincena: aparta $300 para tu ahorro.');
-  const vf=viernes(d.getFullYear(),d.getMonth()),svMes=mesAct.filter(o=>o.tipo==='ahorro').reduce((s,o)=>s+(+o.monto||0),0);
+  const vf=viernes(d.getFullYear(),d.getMonth()),svMes=mesAct.filter(esAh).reduce((s,o)=>s+(+o.monto||0),0);
   if(vf===5&&svMes<PRES.ahorro+500)out.push('Este mes tiene 5 viernes: manda los $500 extra al ahorro.');
   const libre=mesAct.filter(o=>o.tipo==='gasto'&&!SUBS.includes(o.cat)).reduce((s,o)=>s+(+o.monto||0),0);
   if(libre>PRES.libre)out.push('Ya te pasaste de tus '+fmt(PRES.libre)+' libres este mes.');
   else if(libre>PRES.libre*.8)out.push('Llevas más del 80% de tu dinero libre del mes.');
-  try{const{ant,ini,hoyD}=pintaTarjeta();const dias=(hoyD-ini)/864e5;
-    if(ant>0&&dias>=0&&dias<=10)out.push('Ya cerró tu tarjeta: paga '+fmt(ant)+' completo antes de la fecha límite.');}catch(e){}
+  try{const{ant,ini,hoyD,fin,total}=pintaTarjeta();const dias=(hoyD-ini)/864e5,faltan=Math.round((fin-hoyD)/864e5);
+    if(ant>0&&dias>=0&&dias<=10)out.push('Ya cerró tu tarjeta: paga '+fmt(ant)+' completo antes de la fecha límite.');
+    if(faltan>=0&&faltan<=2)out.push((faltan===0?'Hoy':faltan===1?'Mañana':'Pasado mañana')+' corta tu tarjeta: llevas '+fmt(total)+'.');
+    if(total>aj.tope)out.push('Pasaste tu tope de '+fmt(aj.tope)+' en la tarjeta.');}catch(e){}
+  if((dia===15||dia===ult)&&!movs.some(o=>o.cat==='Apartado tarjeta'&&o.fecha===h))out.push('Quincena: aparta '+fmt(SOB.qTj)+' en la cajita de la tarjeta.');
+  try{const w=semanaInfo();if(w.queda<0)out.push('Ya gastaste más de tu efectivo de esta semana.');}catch(e){}
   if(!mesAct.length)out.push('Aún no anotas nada este mes. Empieza con tu próximo gasto.');
   $('badge').textContent=out.length||'';
   $('notif').innerHTML=out.length?out.map(t=>`<p>${esc(t)}</p>`).join(''):'<p class="none">Todo en orden por hoy.</p>';
@@ -581,6 +605,51 @@ document.addEventListener('click',e=>{if(!e.target.closest('#notif')){$('notif')
 addEventListener('keydown',e=>{if(e.key==='Escape')$('notif').classList.remove('on')});
 
 
+
+/* ---------- sobres, gasto diario y metas ---------- */
+const dia0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const entre=(o,a,b)=>{if(!o.fecha)return false;const d=dt(o.fecha);return d>=a&&d<=b};
+const suma=(f)=>movs.filter(f).reduce((s,o)=>s+(+o.monto||0),0);
+function semanaInfo(){
+  const t=dia0(new Date()),ini=new Date(t);ini.setDate(t.getDate()-((t.getDay()-5+7)%7));
+  const fin=new Date(ini);fin.setDate(ini.getDate()+6);
+  const papas=suma(o=>o.tipo==='ingreso'&&o.cat==='Papás'&&entre(o,ini,fin));
+  const base=papas||SOB.v,libre=base-SOB.vAh;
+  const gasto=suma(o=>o.tipo==='gasto'&&!o.tarjeta&&!SUBS.includes(o.cat)&&entre(o,ini,fin));
+  const dias=Math.round((fin-t)/864e5)+1,queda=libre-gasto;
+  return{ini,fin,t,papas,libre,gasto,dias,queda,diario:Math.max(0,queda)/dias};
+}
+function quincenaInfo(){
+  const t=dia0(new Date()),ult=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();
+  const ini=new Date(t.getFullYear(),t.getMonth(),t.getDate()<=15?1:16),fin=new Date(t.getFullYear(),t.getMonth(),t.getDate()<=15?15:ult);
+  let vi=0;for(let d=new Date(ini);d<=fin;d.setDate(d.getDate()+1))if(d.getDay()===5)vi++;
+  const metaAh=SOB.qAh+SOB.vAh*vi;
+  const ah=suma(o=>esAh(o)&&entre(o,ini,fin)),tj=suma(o=>o.tipo==='ahorro'&&o.cat==='Apartado tarjeta'&&entre(o,ini,fin));
+  const trabajo=suma(o=>o.tipo==='ingreso'&&o.cat==='Trabajo'&&entre(o,ini,fin));
+  return{ini,fin,metaAh,ah,tj,trabajo,vi};
+}
+function pintaSobres(){
+  const w=semanaInfo(),q=quincenaInfo(),jue=fcorta(w.fin);
+  const fila=(ok,t,sub,m)=>`<div><i class="${ok?'ok':''}">${ok?'✓':''}</i><span>${t}<small>${sub}</small></span><em>${m}</em></div>`;
+  $('sobres').innerHTML=`<h2>Hoy puedes gastar</h2>
+    <div class="hoy"><strong>${fmt(Math.floor(w.diario))}</strong><span class="hint">al día hasta el ${jue}</span></div>
+    <p class="hint">${w.queda>=0?`Te quedan ${fmt(w.queda)} de tu efectivo de la semana (${w.dias} ${w.dias===1?'día':'días'}).`:`Te pasaste ${fmt(-w.queda)} del efectivo de esta semana.`} ${w.papas?'':'Cuento los '+fmt(SOB.v)+' del viernes aunque no los hayas anotado.'} Es lo que te dan tus papás, menos ${fmt(SOB.vAh)} de ahorro y menos lo que ya gastaste sin tarjeta.</p>
+    <h3 style="margin-top:4px">Quincena (${fcorta(q.ini)} – ${fcorta(q.fin)}): lo fijo</h3>
+    <div class="sob">
+      ${fila(q.trabajo>=SOB.q,'Me llegó la quincena',q.trabajo?fmt(q.trabajo)+' anotado':'Anótala cuando llegue',fmt(SOB.q))}
+      ${fila(q.ah>=q.metaAh,'Ahorro',fmt(q.ah)+' de '+fmt(q.metaAh)+(q.vi?' (incluye '+q.vi+' viernes)':''),fmt(q.metaAh))}
+      ${fila(q.tj>=SOB.qTj,'Cajita de la tarjeta',fmt(q.tj)+' de '+fmt(SOB.qTj)+' para Claude, Google y Spotify',fmt(SOB.qTj))}
+      ${fila(false,'Resto para lo fijo','Celular, transporte y lo que surja',fmt(SOB.q-SOB.qAh-SOB.qTj))}
+    </div>`;
+}
+function ritmo(){
+  const ah=movs.filter(esAh);if(!ah.length)return{r:PRES.ahorro,plan:true};
+  const f=ah.reduce((m,o)=>o.fecha<m?o.fecha:m,ah[0].fecha),dias=(dia0(new Date())-dt(f))/864e5;
+  if(dias<28)return{r:PRES.ahorro,plan:true};
+  const tot=ah.reduce((s,o)=>s+(+o.monto||0),0);return{r:tot/(dias/30.44),plan:false};
+}
+function eta(falta){const{r}=ritmo();if(!(r>0))return'';const d=new Date();d.setDate(d.getDate()+Math.ceil(falta/r*30.44));return'llegas aprox. en '+MESES[d.getMonth()]+' '+d.getFullYear()}
+function ritmoTxt(){const{r,plan}=ritmo();return plan?`Fechas calculadas con tu plan de ${fmt(PRES.ahorro)} al mes. En cuanto lleves un mes anotando, uso tu ritmo real.`:`Fechas calculadas con tu ritmo real: unos ${fmt(Math.round(r))} al mes.`}
 
 /* ---------- tarjeta de crédito ---------- */
 const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -605,19 +674,21 @@ function pintaTarjeta(){
     for(let k=0;k<2;k++){const b=new Date(ini.getFullYear(),ini.getMonth()+k,1),d=new Date(b.getFullYear(),b.getMonth(),Math.min(r.dia,new Date(b.getFullYear(),b.getMonth()+1,0).getDate()));
       if(d>ini&&d<=fin&&d>=hoyD&&!movs.some(o=>o.id==='rec-'+r.id+'-'+ymd(d).slice(0,7))){porVenir+=r.monto;vienen.push(r.nombre+' el '+fcorta(d))}}}
   const total=act+porVenir,p=aj.tope>0?Math.min(100,total/aj.tope*100):0;
+  const cajita=movs.filter(o=>o.tipo==='ahorro'&&o.cat==='Apartado tarjeta'&&o.fecha&&dt(o.fecha)>ini).reduce((s,o)=>s+(+o.monto||0),0);
   $('tarjeta').innerHTML=`<h2>Tarjeta de crédito</h2>
     <div class="tc">
       <div class="hl"><span>Aparta para este corte</span><strong>${fmt(total)}</strong><span>Cierra el ${fcorta(fin)}</span></div>
       <div><span>Corte anterior (cerró el ${fcorta(ini)})</span><strong>${fmt(ant)}</strong><span>Págalo completo antes de tu fecha límite</span></div>
     </div>
     <div class="bar"><div class="l"><span>Uso del periodo ${fcorta(new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+1))} – ${fcorta(fin)}</span><small>${fmt(total)} de tu tope de ${fmt(aj.tope)}</small></div><div class="track"><div class="fill ${total>aj.tope?'over':''}" style="width:${p}%"></div></div></div>
+    <p class="hint">Límite de la tarjeta: ${fmt(aj.limite||10000)}. Tu tope personal es ${fmt(aj.tope)} para no endeudarte. Apartado en la cajita de la tarjeta este periodo: <b>${fmt(cajita)}</b>.</p>
     <p class="hint">${fmt(act)} ya cargado${vienen.length?' + '+esc(vienen.join(' y '))+' por venir':''}. Este dinero ya está comprometido: no lo cuentes como libre.</p>`;
-  return{ant,ini,hoyD};
+  return{ant,ini,hoyD,fin,total};
 }
 function pintaAj(){if(!$('corteF').contains(document.activeElement)){$('cortePar').value=aj.cortePar;$('corteImpar').value=aj.corteImpar;$('corteTope').value=aj.tope}}
 $('corteF').addEventListener('submit',async e=>{e.preventDefault();const p=parseInt($('cortePar').value,10),i=parseInt($('corteImpar').value,10),t=parseFloat($('corteTope').value);
   if(!(p>=1&&p<=31)){$('cortePar').focus();return}if(!(i>=1&&i<=31)){$('corteImpar').focus();return}
-  try{await store.putAj({cortePar:p,corteImpar:i,tope:t>0?t:3000})}catch(err){showToast('No se pudo guardar.');return}
+  try{await store.putAj({...aj,cortePar:p,corteImpar:i,tope:t>0?t:3000})}catch(err){showToast('No se pudo guardar.');return}
   document.activeElement?.blur?.();showToast('Corte guardado')});
 
 /* ---------- cargos automáticos ---------- */

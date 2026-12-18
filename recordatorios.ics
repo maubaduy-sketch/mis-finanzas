@@ -1,0 +1,541 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mis finanzas//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Mis finanzas
+BEGIN:VEVENT
+UID:viernes@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20261225T090000
+DTEND:20261225T091500
+SUMMARY:Aparta $150 de tus $500
+DESCRIPTION:Pasa $150 a tu ahorro hoy. Lo demás es tu efectivo de la semana.
+RRULE:FREQ=WEEKLY;BYDAY=FR
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Aparta $150 de tus $500
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:quincena@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20261231T100000
+DTEND:20261231T101500
+SUMMARY:Quincena: aparta ahorro y cajita de la tarjeta
+DESCRIPTION:Aparta $300 de ahorro y $261 en la cajita de la tarjeta. Anota la quincena en tu app.
+RRULE:FREQ=MONTHLY;BYMONTHDAY=15,-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quincena: aparta ahorro y cajita de la tarjeta
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2026-12-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20261221T090000
+DTEND:20261221T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2026-12-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20261224T090000
+DTEND:20261224T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2026-12-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20261230T090000
+DTEND:20261230T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-01-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270120T090000
+DTEND:20270120T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-01-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270123T090000
+DTEND:20270123T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-01-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270129T090000
+DTEND:20270129T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-02-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270221T090000
+DTEND:20270221T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-02-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270224T090000
+DTEND:20270224T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-02-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270302T090000
+DTEND:20270302T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-03-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270320T090000
+DTEND:20270320T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-03-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270323T090000
+DTEND:20270323T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-03-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270329T090000
+DTEND:20270329T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-04-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270421T090000
+DTEND:20270421T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-04-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270424T090000
+DTEND:20270424T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-04-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270430T090000
+DTEND:20270430T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-05-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270520T090000
+DTEND:20270520T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-05-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270523T090000
+DTEND:20270523T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-05-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270529T090000
+DTEND:20270529T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-06-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270621T090000
+DTEND:20270621T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-06-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270624T090000
+DTEND:20270624T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-06-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270630T090000
+DTEND:20270630T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-07-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270720T090000
+DTEND:20270720T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-07-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270723T090000
+DTEND:20270723T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-07-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270729T090000
+DTEND:20270729T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-08-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270821T090000
+DTEND:20270821T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-08-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270824T090000
+DTEND:20270824T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-08-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270830T090000
+DTEND:20270830T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-09-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270920T090000
+DTEND:20270920T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-09-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270923T090000
+DTEND:20270923T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-09-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20270929T090000
+DTEND:20270929T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-10-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271021T090000
+DTEND:20271021T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-10-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271024T090000
+DTEND:20271024T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-10-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271030T090000
+DTEND:20271030T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-11-22--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271120T090000
+DTEND:20271120T091500
+SUMMARY:Tu tarjeta Nu corta el 22
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 22
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-11-22-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271123T090000
+DTEND:20271123T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-11-22-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271129T090000
+DTEND:20271129T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-12-23--2@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271221T090000
+DTEND:20271221T091500
+SUMMARY:Tu tarjeta Nu corta el 23
+DESCRIPTION:Revisa en tu app cuánto llevas y que no pases tu tope de $3,000.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tu tarjeta Nu corta el 23
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-12-23-1@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271224T090000
+DTEND:20271224T091500
+SUMMARY:Cerró tu tarjeta Nu: págala completa
+DESCRIPTION:Paga el pago para no generar intereses desde la cajita de la tarjeta. Revisa la fecha límite en la app de Nu.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cerró tu tarjeta Nu: págala completa
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:corte-2027-12-23-7@mis-finanzas
+DTSTAMP:20261218T120000Z
+DTSTART:20271230T090000
+DTEND:20271230T091500
+SUMMARY:¿Ya pagaste tu tarjeta Nu?
+DESCRIPTION:Si no, págala hoy completa para no generar intereses.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya pagaste tu tarjeta Nu?
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
